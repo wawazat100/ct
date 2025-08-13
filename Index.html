@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Class Temperature (Points)</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; background: #f5f5f5; }
+  h1 { margin-bottom: 0; }
+  .thermo { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 150px; margin: 40px auto; }
+  .bar-container { width: 40px; height: 200px; border: 2px solid #333; margin: 20px auto; position: relative; background: #ddd; border-radius: 10px; overflow: hidden; }
+  .bar { position: absolute; bottom: 0; width: 100%; background: linear-gradient(to top, red, orange); transition: height 0.3s; }
+  .controls button { margin: 5px; padding: 5px 10px; }
+  .value { font-size: 1.5em; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Class Temperature (Points)</h1>
+<div class="thermo" id="thermo1">
+  <div class="bar-container"><div class="bar"></div></div>
+  <div class="value">0 Points</div>
+  <div class="controls">
+    <button onclick="changeTemp(1)">+1</button>
+    <button onclick="changeTemp(-1)">-1</button>
+    <button onclick="changeTemp(5)">+5</button>
+    <button onclick="changeTemp(-5)">-5</button>
+  </div>
+</div>
+<script>
+let temp = 0;
+const MIN_TEMP = -100;
+const MAX_TEMP = 100;
+
+function loadTemp() {
+  const saved = localStorage.getItem('classTempPoints');
+  if(saved) temp = JSON.parse(saved);
+  updateThermo();
+}
+
+function saveTemp() {
+  localStorage.setItem('classTempPoints', JSON.stringify(temp));
+}
+
+function changeTemp(change) {
+  temp += change;
+  if(temp > MAX_TEMP) temp = MAX_TEMP;
+  if(temp < MIN_TEMP) temp = MIN_TEMP;
+  updateThermo();
+  saveTemp();
+}
+
+function updateThermo() {
+  const valueElem = document.querySelector('.value');
+  const barElem = document.querySelector('.bar');
+  valueElem.textContent = temp + ' Points';
+  let height = ((temp - MIN_TEMP) / (MAX_TEMP - MIN_TEMP)) * 100;
+  barElem.style.height = height + '%';
+}
+
+loadTemp();
+</script>
+</body>
+</html>
